@@ -25,8 +25,40 @@ def calculate_grade(marks):
         return "Fail"
 
 
+def calculate_percentage(marks_obtained, total_marks):
+    """Calculate and return percentage from marks obtained and total marks."""
+    # Total marks must be greater than 0 to avoid division by zero.
+    if total_marks <= 0:
+        print("Total marks must be greater than 0.")
+        return None
+
+    # Marks obtained should not be negative.
+    if marks_obtained < 0:
+        print("Marks obtained cannot be negative.")
+        return None
+
+    # Calculate percentage using a simple formula.
+    percentage = (marks_obtained / total_marks) * 100
+    return percentage
+
+
 def add_student(name, roll_number, marks):
     """Add a new student record to the students list."""
+    # Validate student name.
+    if name == "":
+        print("Student name cannot be empty.")
+        return None
+
+    # Validate roll number.
+    if roll_number <= 0:
+        print("Roll number must be a positive number.")
+        return None
+
+    # Validate marks.
+    if marks < 0 or marks > 100:
+        print("Marks must be between 0 and 100.")
+        return None
+
     # Check if a student with the same roll number already exists.
     for student in students:
         if student["roll_number"] == roll_number:
@@ -84,6 +116,16 @@ def search_student(roll_number):
 
 def update_student(roll_number, new_name, new_marks):
     """Update a student's name and marks using the roll number."""
+    # Validate the new name.
+    if new_name == "":
+        print("Student name cannot be empty.")
+        return None
+
+    # Validate the new marks.
+    if new_marks < 0 or new_marks > 100:
+        print("Marks must be between 0 and 100.")
+        return None
+
     # Look through the list to find the student to update.
     for student in students:
         if student["roll_number"] == roll_number:

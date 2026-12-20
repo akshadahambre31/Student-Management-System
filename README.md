@@ -1,30 +1,52 @@
 # Student Management System
 
-A beginner-friendly Python project for managing student records from the command line.  
-This project uses simple Python concepts like functions, lists, dictionaries, loops, and conditional statements.
+A beginner-friendly, menu-driven **Student Management System** built with Python.  
+This project is designed as a simple command-line application for managing student records and is a good starter project for a GitHub portfolio.
 
-## Project Overview
+## Project Description
 
-The Student Management System lets you:
-- Add student details
-- View all saved students
-- Search for a student by roll number
-- Update a student's name and marks
-- Delete a student record
-- Calculate a grade based on marks
+The Student Management System helps users store and manage basic student information such as name, roll number, and marks. It runs in the terminal and uses a simple menu so users can add, view, search, update, and delete student records.
 
-Student records are stored in memory (in a Python list) while the program is running.
+The project is intentionally kept simple and readable, making it ideal for beginners who are learning:
+- Python functions
+- Lists and dictionaries
+- Loops and conditionals
+- Input validation
+- Basic project structure
+
+> Note: Student records are stored in memory (a Python list). This means data is cleared when the program exits.
 
 ## Features
 
-- **Add Student**: Save a student's name, roll number, and marks.
-- **Display Students**: Show all student records with calculated grades.
-- **Search Student**: Find a student using their roll number.
-- **Update Student**: Change a student's name and marks using their roll number.
-- **Delete Student**: Remove a student record using their roll number.
-- **Calculate Grade**: Get a grade based on marks.
-- **Simple Menu**: Easy-to-use text menu with a loop until exit.
-- **Beginner-Friendly Code**: Clear function names and comments.
+- **Add Student**  
+  Add a student with name, roll number, and marks.
+
+- **Prevent Duplicate Roll Numbers**  
+  The program checks for existing roll numbers before adding a new student.
+
+- **Display Students**  
+  View all saved students along with their calculated grades.
+
+- **Search Student**  
+  Find a student by roll number.
+
+- **Update Student**  
+  Update a student's name and marks using their roll number.
+
+- **Delete Student**  
+  Remove a student record by roll number.
+
+- **Calculate Grade**  
+  Calculate a grade based on marks.
+
+- **Calculate Percentage**  
+  Calculate percentage from marks obtained and total marks.
+
+- **Input Validation**  
+  Handles invalid numeric input and checks for invalid values (like empty names, negative marks, or invalid roll numbers).
+
+- **Beginner-Friendly Code**  
+  Includes clear function names and comments for easy understanding.
 
 ## Grade Rules
 
@@ -34,45 +56,52 @@ Student records are stored in memory (in a Python list) while the program is run
 - `40–59`: `D`
 - Below `40`: `Fail`
 
-## Folder Structure
+## Technologies Used
+
+- **Python 3**
+- **Python Standard Library only** (no external packages)
+
+## Project Structure
 
 ```text
 Student_Management_System/
-├── main.py
-├── students.py
-├── student.py
-└── README.md
+├── main.py        # Menu-driven program (user interface in terminal)
+├── students.py    # Core logic and student data functions
+├── student.py     # Simple Student class example (beginner-friendly)
+└── README.md      # Project documentation
 ```
 
-## File Description
+## Installation Instructions
 
-- `main.py`  
-  The main program file. It shows the menu, takes user input, and calls the functions from `students.py`.
-
-- `students.py`  
-  Contains the core logic of the project. It stores student records in a list and includes functions to add, display, search, update, delete students, and calculate grades.
-
-- `student.py`  
-  Contains a simple `Student` class (from the initial project setup). It is kept as a beginner-friendly example of class-based student data storage.
-
-- `README.md`  
-  Project documentation with features, requirements, and instructions.
-
-## Requirements
-
-- Python 3.x installed on your system
-- No external libraries required (uses only Python standard features)
-
-## How to Run
-
-1. Open a terminal or command prompt.
-2. Go to the project folder:
+### 1. Prerequisites
+- Install **Python 3.x** on your computer.
+- You can check your Python version with:
 
 ```bash
-cd "C:\Users\Akshada Hambre\Student_Management_System"
+python --version
 ```
 
-3. Run the program:
+### 2. Get the Project
+If this project is on GitHub, clone it:
+
+```bash
+git clone <your-repository-url>
+```
+
+Or download the project folder to your computer.
+
+### 3. Open the Project Folder
+Navigate to the project directory:
+
+```bash
+cd Student_Management_System
+```
+
+(If your folder path is different, use that path instead.)
+
+## How to Run the Project
+
+Run the main program using:
 
 ```bash
 python main.py
@@ -80,7 +109,7 @@ python main.py
 
 ## Menu Options
 
-When you run the program, you will see:
+After running the program, you will see:
 
 ```text
 1. Add Student
@@ -89,21 +118,25 @@ When you run the program, you will see:
 4. Update Student
 5. Delete Student
 6. Calculate Grade
-7. Exit
+7. Calculate Percentage
+8. Exit
 ```
 
 ## Example Usage
 
-1. Choose `1` to add a student (name, roll number, marks).
-2. Choose `2` to display all students.
-3. Choose `3` to search by roll number.
-4. Choose `4` to update a student's name and marks.
-5. Choose `5` to delete a student by roll number.
-6. Choose `6` to calculate a grade from marks.
-7. Choose `7` to exit.
+1. Select `1` to add a student.
+2. Enter name, roll number, and marks.
+3. Select `2` to display all students.
+4. Select `7` to calculate percentage (for example, 450 out of 500).
+5. Select `8` to exit.
 
-## Notes
+## Future Improvements (Optional)
 
-- Data is not saved permanently. When the program closes, the list is cleared.
-- Roll numbers should be unique for best results (the program checks for duplicates when adding).
-- The code is intentionally simple so beginners can read and understand it easily.
+- Save student records to a file (CSV/JSON)
+- Load saved records when the program starts
+- Add input limits for names/marks ranges by subject
+- Add a GUI or web version
+
+## Author
+
+Created as a beginner-friendly Python portfolio project. You can customize this section with your name and GitHub profile link.

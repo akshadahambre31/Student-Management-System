@@ -9,6 +9,7 @@ It shows a menu, takes user input, and calls functions from students.py.
 from students import (
     add_student,
     calculate_grade,
+    calculate_percentage,
     delete_student,
     display_students,
     search_student,
@@ -27,16 +28,17 @@ def main():
         print("4. Update Student")
         print("5. Delete Student")
         print("6. Calculate Grade")
-        print("7. Exit")
+        print("7. Calculate Percentage")
+        print("8. Exit")
 
-        choice = input("Enter your choice (1-7): ").strip()
+        choice = input("Enter your choice (1-8): ").strip()
 
         # Option 1: Add a new student.
         if choice == "1":
             name = input("Enter student name: ").strip()
             try:
                 roll_number = int(input("Enter roll number: "))
-                marks = float(input("Enter marks: "))
+                marks = float(input("Enter marks (0-100): "))
             except ValueError:
                 print("Invalid input. Roll number must be a number and marks must be numeric.")
                 continue
@@ -67,7 +69,7 @@ def main():
 
             new_name = input("Enter new name: ").strip()
             try:
-                new_marks = float(input("Enter new marks: "))
+                new_marks = float(input("Enter new marks (0-100): "))
             except ValueError:
                 print("Invalid input. Marks must be numeric.")
                 continue
@@ -87,22 +89,40 @@ def main():
         # Option 6: Calculate grade from marks.
         elif choice == "6":
             try:
-                marks = float(input("Enter marks to calculate grade: "))
+                marks = float(input("Enter marks to calculate grade (0-100): "))
             except ValueError:
                 print("Invalid input. Marks must be numeric.")
+                continue
+
+            # Validate marks before calculating the grade.
+            if marks < 0 or marks > 100:
+                print("Marks must be between 0 and 100.")
                 continue
 
             grade = calculate_grade(marks)
             print("Grade:", grade)
 
-        # Option 7: Exit the program.
+        # Option 7: Calculate percentage from marks obtained and total marks.
         elif choice == "7":
+            try:
+                marks_obtained = float(input("Enter marks obtained: "))
+                total_marks = float(input("Enter total marks: "))
+            except ValueError:
+                print("Invalid input. Please enter numeric values.")
+                continue
+
+            percentage = calculate_percentage(marks_obtained, total_marks)
+            if percentage is not None:
+                print(f"Percentage: {percentage:.2f}%")
+
+        # Option 8: Exit the program.
+        elif choice == "8":
             print("Exiting program. Goodbye!")
             break
 
         # Handle invalid menu choices.
         else:
-            print("Invalid choice. Please enter a number from 1 to 7.")
+            print("Invalid choice. Please enter a number from 1 to 8.")
 
 
 if __name__ == "__main__":
